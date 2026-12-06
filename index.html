@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G to G Online Shop - Receipt Generator</title>
+  <script src="https://cloudflare.com"></script>
+  <script src="https://cloudflare.com"></script>
+  <style>
+    :root {
+      --green: #198A00;
+      --red: #DE2010;
+      --black: #111111;
+      --orange: #EF7D00;
+      --bg: #f4f6f9;
+      --border: #dcdde1;
+    }
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { background: var(--bg); margin: 0; padding: 16px; color: #222; }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 900px) { .container { grid-template-columns: 1fr; } }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      border-top: 5px solid var(--green);
+    }
+    .header-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+    }
+    .header-banner h1 { color: var(--green); font-size: 1.4rem; margin: 0; }
+    .badge {
+      background: var(--orange);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group { display: flex; flex-direction: column; }
+    label { font-size: 0.85rem; font-weight: bold; margin-bottom: 4px; color: #444; }
+    input, select {
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .table-wrapper { overflow-x: auto; margin-bottom: 12px; }
+    table.order-table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    table.order-table th {
+      background: var(--black);
+      color: #fff;
+      text-align: left;
+      padding: 8px;
+      font-size: 0.8rem;
+    }
+    table.order-table td { padding: 5px; border-bottom: 1px solid #eee; }
+    table.order-table input { width: 100%; padding: 6px; font-size: 0.85rem; }
+    .row-num { font-weight: bold; color: #666; text-align: center; width: 28px; }
+    .row-subtotal { font-weight: bold; font-size: 0.85rem; text-align: right; padding-right: 6px; }
+    .btn {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+    .btn-add {
+      background: #e8f5e9;
+      color: var(--green);
+      border: 1px dashed var(--green);
+      width: 100%;
+      margin-bottom: 16px;
+    }
+    .btn-remove {
+      background: #ffebee;
+      color: var(--red);
+      border: none;
+      padding: 5px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .btn-submit { background: var(--green); color: #fff; width: 100%; padding: 12px; font-size: 1rem; }
+    .btn-reset { background: #eee; color: #333; width: 100%; margin-top: 8px; }
+    .receipt-box {
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 20px;
+      font-family: 'Courier New', Courier, monospace;
+      color: #000;
+    }
+    .receipt-header {
+      text-align: center;
+      border-bottom: 2px dashed #000;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+    .receipt-header h2 { margin: 0 0 4px 0; font-size: 1.3rem; }
+    .receipt-header p { margin: 2px 0; font-size: 0.8rem; }
+    .receipt-meta { font-size: 0.82rem; margin-bottom: 10px; line-height: 1.5; }
+    .receipt-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-bottom: 10px; }
+    .receipt-table th {
+      border-top: 1px dashed #000;
+      border-bottom: 1px dashed #000;
+      padding: 5px 2px;
+      text-align: left;
+    }
+    .receipt-table td { padding: 4px 2px; }
+    .text-right { text-align: right; }
+    .receipt-totals { border-top: 1px dashed #000; padding-top: 8px; font-size: 0.85rem; line-height: 1.6; }
+    .total-row { display: flex; justify-content: space-between; }
+    .grand-total {
+      font-weight: bold;
+      font-size: 1rem;
+      border-top: 1px solid #000;
+      border-bottom: 2px double #000;
+      padding: 4px 0;
+      margin: 4px 0;
+    }
+    .receipt-footer {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      border-top: 1px dashed #000;
+      padding-top: 8px;
+    }
+    .action-buttons { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 14px; }
+    .btn-photo { background: var(--orange); color: #fff; }
+    .btn-pdf { background: var(--red); color: #fff; }
+    .btn-print { background: var(--black); color: #fff; }
+    @media print {
+      body * { visibility: hidden; }
+      #receipt-area, #receipt-area * { visibility: visible; }
+      #receipt-area { position: absolute; left: 0; top: 0; width: 100%; border: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <datalist id="cloth-presets">
+    <option value="T-Shirt"></option>
+    <option value="Jeans / Trousers"></option>
+    <option value="Dress"></option>
+    <option value="Shirt"></option>
+    <option value="Skirt"></option>
+    <option value="Jacket / Hoodie"></option>
+    <option value="Suit"></option>
+    <option value="Shorts"></option>
+    <option value="Chitenge Outfit"></option>
+    <option value="Shoes / Sneakers"></option>
+    <option value="Kids Wear"></option>
+  </datalist>
+
+  <datalist id="color-presets">
+    <option value="Black"></option>
+    <option value="White"></option>
+    <option value="Blue"></option>
+    <option value="Red"></option>
+    <option value="Green"></option>
+    <option value="Orange"></option>
+    <option value="Yellow"></option>
+    <option value="Grey"></option>
+    <option value="Brown"></option>
+    <option value="Pink"></option>
+    <option value="Multi-color"></option>
+  </datalist>
+
+  <div class="container">
+    <div class="card">
+      <div class="header-banner">
+        <div>
+          <h1>G to G Online Shop</h1>
+          <small>Clothing Order Questionnaire</small>
+        </div>
+        <span class="badge">Kwacha (ZMW)</span>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="shopAddress">Shop Address</label>
+          <input type="text" id="shopAddress" value="Plot 2374, Kelvin Siwale Rd, Lusaka 10101" oninput="updateReceipt()" />
+        </div>
+        <div class="form-group">
+          <label for="shopPhone">Shop Phone</label>
+          <input type="text" id="shopPhone" value="+260 970 000 000" oninput="updateReceipt()" />
+        </div>
+        <div class="form-group">
+          <label for="customerName">Customer Full Name</label>
+          <input type="text" id="customerName" placeholder="e.g. Chanda Mwamba" oninput="updateReceipt()" />
+        </div>
+        <div class="form-group">
+          <label for="customerPhone">Customer Phone</label>
+          <input type="text" id="customerPhone" placeholder="e.g. 0977 123 456" oninput="updateReceipt()" />
+        </div>
+      </div>
+
+      <h3>Clothing Items Questionnaire (10+ Slots)</h3>
+      <div class="table-wrapper">
+        <table class="order-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Type of Cloth</th>
+              <th>Colour</th>
+              <th>Qty</th>
+              <th>Price / Cloth</th>
+              <th>Subtotal</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="itemsBody"></tbody>
+        </table>
+      </div>
+
+      <button type="button" class="btn btn-add" onclick="addRow()">+ Add Another Type of Cloth</button>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="currency">Currency</label>
+          <select id="currency" onchange="updateReceipt()">
+            <option value="ZMW">Zambian Kwacha (ZMW)</option>
+            <option value="K">Kwacha (K)</option>
+            <option value="USD">US Dollar (USD)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="paymentMethod">Payment Method</label>
+          <select id="paymentMethod" onchange="updateReceipt()">
+            <option value="Airtel Money">Airtel Money</option>
+            <option value="MTN MoMo">MTN MoMo</option>
+            <option value="Zamtel Kwacha">Zamtel Kwacha</option>
+            <option value="Cash">Cash</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="deliveryFee">Delivery Fee</label>
+          <input type="number" id="deliveryFee" min="0" step="0.01" value="0" oninput="updateReceipt()" />
+        </div>
+        <div class="form-group">
+          <label for="discount">Discount</label>
+          <input type="number" id="discount" min="0" step="0.01" value="0" oninput="updateReceipt()" />
+        </div>
+        <div class="form-group">
+          <label for="amountPaid">Amount Paid by Customer</label>
+          <input type="number" id="amountPaid" min="0" step="0.01" placeholder="0.00" oninput="updateReceipt()" />
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-submit" onclick="submitOrder()">Submit &amp; Generate Receipt</button>
+      <button type="button" class="btn btn-reset" onclick="resetForm()">Clear Form for Next Customer</button>
+    </div>
+
+    <div class="card">
+      <h3>Official Receipt Preview</h3>
+      <div id="receipt-area" class="receipt-box">
+        <div class="receipt-header">
+          <h2>G TO G ONLINE SHOP</h2>
