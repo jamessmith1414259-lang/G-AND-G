@@ -3,8 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>G to G Online Shop - POS</title>
-  <link rel="stylesheet" href="style.css">
+  <title>G to G Online Shop - Telegram Receipt</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { background: #eef1f5; margin: 0; padding: 16px; color: #222; }
+    .box { max-width: 720px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 10px; border-top: 5px solid #198A00; box-shadow: 0 3px 10px rgba(0,0,0,0.08); }
+    h1 { margin: 0 0 4px 0; color: #198A00; font-size: 1.4rem; }
+    .sub { color: #666; font-size: 0.85rem; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.72rem; font-weight: bold; color: #555; text-transform: uppercase; margin-bottom: 3px; }
+    input, select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; font-size: 0.9rem; background: #fff; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    th { background: #111; color: #fff; padding: 7px; font-size: 0.78rem; text-align: left; }
+    td { padding: 4px; border-bottom: 1px solid #eee; }
+    .btn { width: 100%; padding: 11px; border: none; border-radius: 6px; font-weight: bold; font-size: 0.95rem; cursor: pointer; margin-top: 8px; }
+    .btn-add { background: #e8f5e9; color: #198A00; border: 1px dashed #198A00; padding: 7px; font-size: 0.82rem; }
+    .btn-tg { background: #0088cc; color: #fff; }
+    .btn-del { background: #ffebee; color: #DE2010; border: none; padding: 5px 8px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    .tg-box { background: #f0f8ff; border: 1px solid #b8daff; padding: 12px; border-radius: 6px; margin-top: 12px; }
+    #receipt-preview { margin-top: 18px; background: #fff; border: 1px dashed #333; padding: 16px; font-family: 'Courier New', monospace; font-size: 0.82rem; }
+    .r-head { text-align: center; border-bottom: 1px dashed #000; padding-bottom: 6px; margin-bottom: 8px; }
+    .r-table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+    .r-table th, .r-table td { border-bottom: 1px dashed #ccc; padding: 4px 2px; background: none; color: #000; }
+    .tr { text-align: right; }
+    .r-tot { border-top: 1px dashed #000; padding-top: 6px; line-height: 1.5; }
+    .row-flex { display: flex; justify-content: space-between; }
+    #status { margin-top: 10px; font-weight: bold; text-align: center; font-size: 0.9rem; }
+  </style>
 </head>
 <body>
   <div id="app"></div>
