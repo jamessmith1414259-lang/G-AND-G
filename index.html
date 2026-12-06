@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>G to G Online Shop - POS & Receipt Generator</title>
+<title>G to G Online Shop - Single Page POS</title>
 <script src="https://cloudflare.com"></script>
 <script src="https://cloudflare.com"></script>
 <style>
@@ -13,29 +13,29 @@ html,body{margin:0;padding:0;width:100vw;height:100vh;overflow:hidden;background
 .top{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:7px 14px;border-radius:8px;border-left:6px solid #198A00;box-shadow:0 2px 5px rgba(0,0,0,.05)}
 .top h1{margin:0;font-size:1.15rem;color:#198A00;display:inline}
 .badge{background:#EF7D00;color:#fff;padding:3px 10px;border-radius:20px;font-size:.75rem;font-weight:bold;margin-left:10px}
-.grid{display:grid;grid-template-columns:245px 1.45fr 1fr;gap:10px;flex:1;min-height:0}
-.panel{background:#fff;border-radius:8px;padding:10px;display:flex;flex-direction:column;min-height:0;box-shadow:0 2px 6px rgba(0,0,0,.06)}
-.ptitle{font-size:.85rem;font-weight:bold;margin:0 0 6px 0;padding-bottom:5px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
-#clothing-section{overflow-y:auto;flex:1;padding-right:3px}
-.sec-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
-.sec-item{background:#f8f9fa;border:1px solid #e0e4e8;border-left:4px solid #198A00;border-radius:5px;padding:6px 8px;font-size:.76rem;font-weight:600;cursor:pointer;transition:all .15s;line-height:1.25}
-.sec-item:hover{background:#e8f5e9;border-color:#198A00;transform:translateX(2px)}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:10px;flex:1;min-height:0}
+.panel{background:#fff;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;min-height:0;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+#clothing-section{background:#f8f9fa;border:1px solid #e0e4e8;border-radius:6px;padding:6px 8px;margin-bottom:8px}
+.sec-head{font-size:.72rem;font-weight:bold;color:#198A00;text-transform:uppercase;margin-bottom:5px;display:flex;justify-content:space-between}
+.sec-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:4px 8px;max-height:135px;overflow-y:auto}
+.sec-item{background:#fff;border:1px solid #dcdfe4;border-left:3px solid #198A00;border-radius:4px;padding:4px 6px;font-size:.72rem;font-weight:600;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec-item:hover{background:#e8f5e9;border-color:#198A00}
 .sec-num{color:#EF7D00;font-weight:bold;margin-right:4px}
-.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
 .fg{display:flex;flex-direction:column}
-label{font-size:.66rem;font-weight:bold;color:#555;margin-bottom:2px;text-transform:uppercase}
+label{font-size:.65rem;font-weight:bold;color:#555;margin-bottom:2px;text-transform:uppercase}
 input,select{padding:4px 6px;border:1px solid #ccc;border-radius:4px;font-size:.78rem;width:100%;background:#fff}
 .tscroll{flex:1;overflow-y:auto;border:1px solid #ddd;border-radius:5px;margin-bottom:6px}
 table.ot{width:100%;border-collapse:collapse}
 table.ot th{position:sticky;top:0;background:#111;color:#fff;padding:5px;font-size:.72rem;text-align:left;z-index:2}
 table.ot td{padding:3px 4px;border-bottom:1px solid #eee}
 .btn{padding:7px 10px;border:none;border-radius:5px;font-weight:bold;cursor:pointer;font-size:.8rem}
-.btn-add{background:#e8f5e9;color:#198A00;border:1px dashed #198A00;width:100%;margin-bottom:6px;padding:5px}
-.btn-del{background:#ffebee;color:#DE2010;padding:3px 6px;border:none;border-radius:4px;cursor:pointer;font-weight:bold;font-size:.72rem}
+.btn-add{background:#e8f5e9;color:#198A00;border:1px dashed #198A00;width:100%;margin-bottom:6px;padding:4px;font-size:.76rem}
+.btn-del{background:#ffebee;color:#DE2010;padding:2px 6px;border:none;border-radius:4px;cursor:pointer;font-weight:bold;font-size:.72rem}
 .pay{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:6px}
 .act{display:grid;grid-template-columns:2fr 1fr;gap:6px}
 .rscroll{flex:1;overflow-y:auto;background:#f8f9fa;border:1px solid #ddd;border-radius:5px;padding:8px;display:flex;justify-content:center;align-items:flex-start}
-.rbox{width:100%;max-width:370px;background:#fff;border:1px solid #bbb;padding:12px;font-family:'Courier New',monospace;color:#000}
+.rbox{width:100%;max-width:380px;background:#fff;border:1px solid #bbb;padding:12px;font-family:'Courier New',monospace;color:#000}
 .rh{text-align:center;border-bottom:2px dashed #000;padding-bottom:6px;margin-bottom:6px}
 .rh h2{margin:0;font-size:1.05rem}
 .rh p,.rm{font-size:.72rem;margin:2px 0;line-height:1.35}
@@ -58,15 +58,7 @@ table.ot td{padding:3px 4px;border-bottom:1px solid #eee}
     <button class="btn" style="background:#111;color:#fff" onclick="toggleFS()">[ ] Full Screen</button>
   </div>
   <div class="grid">
-    <!-- COLUMN 1: #clothing-section LIST -->
-    <div class="panel" style="border-top:4px solid #111">
-      <div class="ptitle"><span>#clothing-section (14)</span><span style="font-size:.7rem;color:#198A00">Click to Add</span></div>
-      <div id="clothing-section">
-        <ul class="sec-list" id="secList"></ul>
-      </div>
-    </div>
-
-    <!-- COLUMN 2: ORDER QUESTIONNAIRE -->
+    <!-- MAIN UNSPLIT ORDER & SECTIONS PANEL -->
     <div class="panel" style="border-top:4px solid #198A00">
       <div class="meta">
         <div class="fg"><label>Shop Address</label><input id="sAddr" value="Plot 2374, Kelvin Siwale Rd, Lusaka" oninput="calc()"></div>
@@ -74,6 +66,13 @@ table.ot td{padding:3px 4px;border-bottom:1px solid #eee}
         <div class="fg"><label>Customer Name</label><input id="cName" placeholder="Customer Name" oninput="calc()"></div>
         <div class="fg"><label>Customer Phone</label><input id="cPhone" placeholder="0977 000 000" oninput="calc()"></div>
       </div>
+
+      <!-- 14 CLOTHING SECTIONS LIST INTEGRATED ON SAME PAGE -->
+      <div id="clothing-section">
+        <div class="sec-head"><span>Clothing Shop – 14 Main Sections (Click to Add)</span><span>Women's, Children's & Men's</span></div>
+        <ul class="sec-list" id="secList"></ul>
+      </div>
+
       <div class="tscroll">
         <table class="ot">
           <thead><tr><th>#</th><th>Clothing Section</th><th>Colour</th><th>Qty</th><th>Price</th><th class="tr">Sub</th><th></th></tr></thead>
@@ -94,7 +93,7 @@ table.ot td{padding:3px 4px;border-bottom:1px solid #eee}
       </div>
     </div>
 
-    <!-- COLUMN 3: OFFICIAL RECEIPT -->
+    <!-- RECEIPT PREVIEW & DOWNLOAD PANEL -->
     <div class="panel" style="border-top:4px solid #EF7D00">
       <div class="rscroll">
         <div id="receipt-area" class="rbox">
@@ -156,4 +155,3 @@ const SECTIONS=[
   "Men's Trousers, Jeans and Shorts"
 ];
 
-  
