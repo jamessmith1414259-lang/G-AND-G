@@ -30,14 +30,14 @@ const COLORS = ['Black', 'White', 'Blue', 'Navy Blue', 'Red', 'Green', 'Orange',
 function el(tag, props, kids) {
   const n = document.createElement(tag);
   if (props) {
-    Object.keys(props).forEach(k => {
+    Object.keys(props).forEach(function(k) {
       if (k === 'className') n.className = props[k];
       else if (k === 'textContent') n.textContent = props[k];
-      else if (k.startsWith('on')) n[k] = props[k];
+      else if (k.indexOf('on') === 0) n[k] = props[k];
       else n.setAttribute(k, props[k]);
     });
   }
-  if (kids) kids.forEach(c => n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c));
+  if (kids) kids.forEach(function(c) { n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
   return n;
 }
 
@@ -47,6 +47,14 @@ function field(lbl, inp) {
 
 function init() {
   const root = document.getElementById('app');
+
+  const currSel = el('select', { id: 'curr', onchange: update });
+  ['ZMW', 'K', 'USD'].forEach(function(v) { currSel.appendChild(el('option', { value: v, textContent: v })); });
+
+  const fmtSel = el('select', { id: 'sendFormat' });
+  fmtSel.appendChild(el('option', { value: 'photo', textContent: 'Send as Photo (PNG Image)' }));
+  fmtSel.appendChild(el('option', { value: 'pdf', textContent: 'Send as PDF Document' }));
+
   const box = el('div', { className: 'box' }, [
     el('h1', { textContent: 'G to G Online Shop' }),
     el('div', { className: 'sub', textContent: 'Fill in the clothing questionnaire & send receipt to Telegram' }),
@@ -54,11 +62,7 @@ function init() {
     el('div', { className: 'grid' }, [
       field('Customer Name', el('input', { id: 'cName', placeholder: 'e.g. Chanda Mwamba', oninput: update })),
       field('Customer Phone', el('input', { id: 'cPhone', placeholder: 'e.g. 0977 000 000', oninput: update })),
-      field('Currency', (() => {
-        const s = el('select', { id: 'curr', onchange: update });
-        ['ZMW', 'K', 'USD'].forEach(v => s.appendChild(el('option', { value: v, textContent: v })));
-        return s;
-      })()),
+      field('Currency', currSel),
       field('Amount Paid', el('input', { type: 'number', id: 'paid', placeholder: '0.00', min: '0', oninput: update }))
     ]),
 
@@ -82,12 +86,7 @@ function init() {
         field('Telegram Bot Token', el('input', { id: 'botToken', placeholder: '123456:ABC-DEF...' })),
         field('Telegram Chat ID', el('input', { id: 'chatId', placeholder: 'e.g. 987654321' }))
       ]),
-      field('Receipt Delivery Method on Telegram', (() => {
-        const s = el('select', { id: 'sendFormat' });
-        s.appendChild(el('option', { value: 'photo', textContent: 'Send as Photo (PNG Image)' }));
-        s.appendChild(el('option', { value: 'pdf', textContent: 'Send as PDF Document' }));
-        return s;
-      })()),
+      field('Receipt Delivery Method on Telegram', fmtSel),
       el('button', { type: 'button', className: 'btn btn-tg', textContent: 'Submit & Send Receipt to Telegram', onclick: sendToTelegram }),
       el('div', { id: 'status' })
     ]),
@@ -132,14 +131,14 @@ function addRow() {
 
   const sSec = el('select', { className: 'sec', onchange: update });
   sSec.appendChild(el('option', { value: '', textContent: '-- Select Cloth --' }));
-  SECTIONS.forEach(s => sSec.appendChild(el('option', { value: s, textContent: s })));
+  SECTIONS.forEach(function(s) { sSec.appendChild(el('option', { value: s, textContent: s })); });
 
   const sCol = el('select', { className: 'col', onchange: update });
-  COLORS.forEach(c => sCol.appendChild(el('option', { value: c, textContent: c })));
+  COLORS.forEach(function(c) { sCol.appendChild(el('option', { value: c, textContent: c })); });
 
   const iQty = el('input', { type: 'number', className: 'qty', value: '1', min: '1', oninput: update });
   const iPrc = el('input', { type: 'number', className: 'prc', placeholder: '0.00', min: '0', step: '0.01', oninput: update });
-  const bDel = el('button', { type: 'button', className: 'btn-del', textContent: 'X', onclick: () => { if (tb.rows.length > 1) { tr.remove(); update(); } } });
+  const bDel = el('button', { type: 'button', className: 'btn-del', textContent: 'X', onclick: function() { if (tb.rows.length > 1) { tr.remove(); update(); } } });
 
   tr.append(
     el('td', null, [sSec]),
@@ -164,7 +163,7 @@ function update() {
   rb.innerHTML = '';
   let total = 0;
 
-  document.querySelectorAll('#tbody tr').forEach(r => {
+  document.querySelectorAll('#tbody tr').forEach(function(r) {
     const sec = r.querySelector('.sec').value;
     const col = r.querySelector('.col').value;
     const qty = parseFloat(r.querySelector('.qty').value) || 0;
@@ -190,7 +189,7 @@ function update() {
   document.getElementById('rBal').textContent = fmt(Math.abs(bal));
 }
 
-async function sendToTelegram() {
+function sendToTelegram() {
   const token = document.getElementById('botToken').value.trim();
   const chatId = document.getElementById('chatId').value.trim();
   const format = document.getElementById('sendFormat').value;
@@ -203,7 +202,7 @@ async function sendToTelegram() {
   }
   if (!window.html2canvas || !window.jspdf) {
     status.style.color = '#EF7D00';
-    status.textContent = 'Still loading receipt tools, click again in 2 seconds...';
+    status.textContent = 'Loading receipt tools, please click again in 2 seconds...';
     return;
   }
 
@@ -212,28 +211,28 @@ async function sendToTelegram() {
 
   const recEl = document.getElementById('receipt-preview');
   const recNo = document.getElementById('rNo').textContent;
-  const canvas = await html2canvas(recEl, { scale: 2 });
-  const formData = new FormData();
-  formData.append('chat_id', chatId);
-  formData.append('caption', 'Receipt ' + recNo + ' - G to G Online Shop');
 
-  let endpoint = '';
+  html2canvas(recEl, { scale: 2 }).then(function(canvas) {
+    const formData = new FormData();
+    formData.append('chat_id', chatId);
+    formData.append('caption', 'Receipt ' + recNo + ' - G to G Online Shop');
 
-  if (format === 'photo') {
-    const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
-    formData.append('photo', blob, recNo + '.png');
-    endpoint = 'https://telegram.org' + token + '/sendPhoto';
-  } else {
-    const pdf = new window.jspdf.jsPDF('p', 'mm', 'a4');
-    const w = 110;
-    const h = (canvas.height * w) / canvas.width;
-    pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 50, 15, w, h);
-    const pdfBlob = pdf.output('blob');
-    formData.append('document', pdfBlob, recNo + '.pdf');
-    endpoint = 'https://telegram.org' + token + '/sendDocument';
-  }
+    if (format === 'photo') {
+      canvas.toBlob(function(blob) {
+        formData.append('photo', blob, recNo + '.png');
+        postTelegram('https://telegram.org' + token + '/sendPhoto', formData, format, status);
+      }, 'image/png');
+    } else {
+      const pdf = new window.jspdf.jsPDF('p', 'mm', 'a4');
+      const w = 110;
+      const h = (canvas.height * w) / canvas.width;
+      pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 50, 15, w, h);
+      const pdfBlob = pdf.output('blob');
+      formData.append('document', pdfBlob, recNo + '.pdf');
+      postTelegram('https://telegram.org' + token + '/sendDocument', formData, format, status);
+    }
+  });
+}
 
-  try {
-    const response = await fetch(endpoint, { method: 'POST', body: formData });
-    const data = await response.json();
-    if (data.ok) {
+function postTelegram(url, formData, format, status) {
+  fetch(url, { method: 'POST', body: formData })
