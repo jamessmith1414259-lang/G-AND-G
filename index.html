@@ -17,10 +17,10 @@ html,body{margin:0;padding:0;width:100vw;height:100vh;overflow:hidden;background
 .panel{background:#fff;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;min-height:0;box-shadow:0 2px 6px rgba(0,0,0,.06)}
 #clothing-section{background:#f8f9fa;border:1px solid #e0e4e8;border-radius:6px;padding:6px 8px;margin-bottom:8px}
 .sec-head{font-size:.72rem;font-weight:bold;color:#198A00;text-transform:uppercase;margin-bottom:5px;display:flex;justify-content:space-between}
-.sec-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:4px 8px;max-height:135px;overflow-y:auto}
-.sec-item{background:#fff;border:1px solid #dcdfe4;border-left:3px solid #198A00;border-radius:4px;padding:4px 6px;font-size:.72rem;font-weight:600;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:3px;max-height:130px;overflow-y:auto}
+.sec-item{background:#fff;border:1px solid #dcdfe4;border-left:3px solid #198A00;border-radius:4px;padding:4px 8px;font-size:.74rem;font-weight:600;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sec-item:hover{background:#e8f5e9;border-color:#198A00}
-.sec-num{color:#EF7D00;font-weight:bold;margin-right:4px}
+.sec-num{color:#EF7D00;font-weight:bold;margin-right:6px}
 .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
 .fg{display:flex;flex-direction:column}
 label{font-size:.65rem;font-weight:bold;color:#555;margin-bottom:2px;text-transform:uppercase}
@@ -58,7 +58,6 @@ table.ot td{padding:3px 4px;border-bottom:1px solid #eee}
     <button class="btn" style="background:#111;color:#fff" onclick="toggleFS()">[ ] Full Screen</button>
   </div>
   <div class="grid">
-    <!-- MAIN UNSPLIT ORDER & SECTIONS PANEL -->
     <div class="panel" style="border-top:4px solid #198A00">
       <div class="meta">
         <div class="fg"><label>Shop Address</label><input id="sAddr" value="Plot 2374, Kelvin Siwale Rd, Lusaka" oninput="calc()"></div>
@@ -67,10 +66,9 @@ table.ot td{padding:3px 4px;border-bottom:1px solid #eee}
         <div class="fg"><label>Customer Phone</label><input id="cPhone" placeholder="0977 000 000" oninput="calc()"></div>
       </div>
 
-      <!-- 14 CLOTHING SECTIONS LIST INTEGRATED ON SAME PAGE -->
       <div id="clothing-section">
-        <div class="sec-head"><span>Clothing Shop – 14 Main Sections (Click to Add)</span><span>Women's, Children's & Men's</span></div>
-        <ul class="sec-list" id="secList"></ul>
+        <div class="sec-head"><span>Clothing Shop – 14 Main Sections (Lines 1 – 14)</span><span>Click to Add</span></div>
+        <ol class="sec-list" id="secList"></ol>
       </div>
 
       <div class="tscroll">
@@ -93,7 +91,6 @@ table.ot td{padding:3px 4px;border-bottom:1px solid #eee}
       </div>
     </div>
 
-    <!-- RECEIPT PREVIEW & DOWNLOAD PANEL -->
     <div class="panel" style="border-top:4px solid #EF7D00">
       <div class="rscroll">
         <div id="receipt-area" class="rbox">
@@ -155,3 +152,4 @@ const SECTIONS=[
   "Men's Trousers, Jeans and Shorts"
 ];
 
+const CLOTHS=['-- Select Section --',...SECTIONS];
