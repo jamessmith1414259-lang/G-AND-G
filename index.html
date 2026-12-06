@@ -1,352 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>G to G Online Shop - POS & Receipt Generator</title>
-  <script src="https://cloudflare.com"></script>
-  <script src="https://cloudflare.com"></script>
-  <style>
-    :root {
-      --green: #198A00;
-      --red: #DE2010;
-      --black: #111111;
-      --orange: #EF7D00;
-      --bg: #eef1f5;
-      --border: #d0d5dd;
-    }
-    * { box-sizing: border-box; font-family: Arial, sans-serif; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden;
-      background: var(--bg);
-      color: #222;
-    }
-    .app-wrapper {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      height: 100%;
-      padding: 10px 14px;
-      gap: 10px;
-    }
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #fff;
-      padding: 8px 16px;
-      border-radius: 8px;
-      border-left: 6px solid var(--green);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-      flex-shrink: 0;
-    }
-    .top-bar-left { display: flex; align-items: center; gap: 12px; }
-    .top-bar h1 { margin: 0; font-size: 1.25rem; color: var(--green); }
-    .badge {
-      background: var(--orange);
-      color: #fff;
-      padding: 3px 10px;
-      border-radius: 20px;
-      font-size: 0.78rem;
-      font-weight: bold;
-    }
-    .btn-fullscreen {
-      background: var(--black);
-      color: #fff;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 12px;
-      flex: 1;
-      min-height: 0;
-    }
-    .panel {
-      background: #fff;
-      border-radius: 8px;
-      padding: 12px 14px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-    }
-    .panel-title {
-      font-size: 0.95rem;
-      font-weight: bold;
-      margin: 0 0 8px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-shrink: 0;
-    }
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 8px;
-      flex-shrink: 0;
-    }
-    .form-group { display: flex; flex-direction: column; }
-    label {
-      font-size: 0.7rem;
-      font-weight: bold;
-      margin-bottom: 2px;
-      color: #555;
-      text-transform: uppercase;
-    }
-    input, select {
-      padding: 5px 7px;
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      font-size: 0.82rem;
-      width: 100%;
-      background: #fff;
-    }
-    input:focus, select:focus { outline: none; border-color: var(--green); }
-    .table-scroll {
-      flex: 1;
-      overflow-y: auto;
-      border: 1px solid #e2e5e9;
-      border-radius: 6px;
-      margin-bottom: 8px;
-    }
-    table.order-table { width: 100%; border-collapse: collapse; }
-    table.order-table thead th {
-      position: sticky;
-      top: 0;
-      background: var(--black);
-      color: #fff;
-      text-align: left;
-      padding: 6px 8px;
-      font-size: 0.75rem;
-      z-index: 2;
-    }
-    table.order-table td { padding: 4px; border-bottom: 1px solid #eee; }
-    table.order-table input, table.order-table select { padding: 4px 5px; font-size: 0.8rem; }
-    .row-num { font-weight: bold; color: #666; text-align: center; width: 28px; font-size: 0.8rem; }
-    .row-subtotal { font-weight: bold; font-size: 0.8rem; text-align: right; padding-right: 8px; white-space: nowrap; }
-    .btn-remove {
-      background: #ffebee;
-      color: var(--red);
-      border: none;
-      padding: 4px 8px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-weight: bold;
-      font-size: 0.75rem;
-    }
-    .bottom-controls { flex-shrink: 0; }
-    .btn-add {
-      background: #e8f5e9;
-      color: var(--green);
-      border: 1px dashed var(--green);
-      width: 100%;
-      padding: 6px;
-      border-radius: 5px;
-      font-weight: bold;
-      font-size: 0.82rem;
-      cursor: pointer;
-      margin-bottom: 8px;
-    }
-    .btn-add:hover { background: #d7eed9; }
-    .payment-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .action-row { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; }
-    .btn {
-      padding: 8px 12px;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: bold;
-      font-size: 0.85rem;
-    }
-    .btn-submit { background: var(--green); color: #fff; }
-    .btn-reset { background: #e2e5e9; color: #333; }
-    .receipt-scroll {
-      flex: 1;
-      overflow-y: auto;
-      background: #f9fafb;
-      border: 1px solid #e2e5e9;
-      border-radius: 6px;
-      padding: 10px;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-    }
-    .receipt-box {
-      width: 100%;
-      max-width: 390px;
-      background: #fff;
-      border: 1px solid #ccc;
-      padding: 14px 16px;
-      font-family: 'Courier New', Courier, monospace;
-      color: #000;
-    }
-    .receipt-header {
-      text-align: center;
-      border-bottom: 2px dashed #000;
-      padding-bottom: 8px;
-      margin-bottom: 8px;
-    }
-    .receipt-header h2 { margin: 0 0 2px 0; font-size: 1.15rem; }
-    .receipt-header p { margin: 2px 0; font-size: 0.75rem; }
-    .receipt-meta { font-size: 0.76rem; margin-bottom: 8px; line-height: 1.4; }
-    .receipt-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; margin-bottom: 8px; }
-    .receipt-table th {
-      border-top: 1px dashed #000;
-      border-bottom: 1px dashed #000;
-      padding: 4px 2px;
-      text-align: left;
-    }
-    .receipt-table td { padding: 3px 2px; }
-    .text-right { text-align: right; }
-    .receipt-totals { border-top: 1px dashed #000; padding-top: 6px; font-size: 0.78rem; line-height: 1.45; }
-    .total-row { display: flex; justify-content: space-between; }
-    .grand-total {
-      font-weight: bold;
-      font-size: 0.92rem;
-      border-top: 1px solid #000;
-      border-bottom: 2px double #000;
-      padding: 3px 0;
-      margin: 3px 0;
-    }
-    .receipt-footer {
-      text-align: center;
-      margin-top: 8px;
-      font-size: 0.72rem;
-      border-top: 1px dashed #000;
-      padding-top: 6px;
-    }
-    .export-buttons { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; flex-shrink: 0; }
-    .btn-photo { background: var(--orange); color: #fff; }
-    .btn-pdf { background: var(--red); color: #fff; }
-    .btn-print { background: var(--black); color: #fff; }
-    @media (max-width: 850px) {
-      html, body { height: auto; overflow: auto; }
-      .main-grid { grid-template-columns: 1fr; }
-      .meta-grid, .payment-grid { grid-template-columns: 1fr 1fr; }
-    }
-    @media print {
-      body * { visibility: hidden; }
-      #receipt-area, #receipt-area * { visibility: visible; }
-      #receipt-area { position: absolute; left: 0; top: 0; width: 100%; max-width: 100%; border: none; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G to G Online Shop</title>
+<script src="https://cloudflare.com"></script>
+<script src="https://cloudflare.com"></script>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+html,body{margin:0;padding:0;width:100vw;height:100vh;overflow:hidden;background:#eef1f5;color:#222}
+.wrap{display:flex;flex-direction:column;width:100%;height:100%;padding:10px;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:8px 14px;border-radius:8px;border-left:6px solid #198A00}
+.top h1{margin:0;font-size:1.2rem;color:#198A00}
+.badge{background:#EF7D00;color:#fff;padding:3px 10px;border-radius:20px;font-size:.78rem;font-weight:bold;margin-left:10px}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;flex:1;min-height:0}
+.panel{background:#fff;border-radius:8px;padding:12px;display:flex;flex-direction:column;min-height:0;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.fg{display:flex;flex-direction:column}
+label{font-size:.68rem;font-weight:bold;color:#555;margin-bottom:2px;text-transform:uppercase}
+input,select{padding:5px 6px;border:1px solid #ccc;border-radius:4px;font-size:.8rem;width:100%;background:#fff}
+.tscroll{flex:1;overflow-y:auto;border:1px solid #ddd;border-radius:5px;margin-bottom:8px}
+table.ot{width:100%;border-collapse:collapse}
+table.ot th{position:sticky;top:0;background:#111;color:#fff;padding:6px;font-size:.75rem;text-align:left}
+table.ot td{padding:4px;border-bottom:1px solid #eee}
+.btn{padding:8px 10px;border:none;border-radius:5px;font-weight:bold;cursor:pointer;font-size:.82rem}
+.btn-add{background:#e8f5e9;color:#198A00;border:1px dashed #198A00;width:100%;margin-bottom:8px;padding:6px}
+.btn-del{background:#ffebee;color:#DE2010;padding:3px 7px;border:none;border-radius:4px;cursor:pointer;font-weight:bold}
+.pay{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:8px}
+.act{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.rscroll{flex:1;overflow-y:auto;background:#f8f9fa;border:1px solid #ddd;border-radius:5px;padding:10px;display:flex;justify-content:center;align-items:flex-start}
+.rbox{width:100%;max-width:380px;background:#fff;border:1px solid #bbb;padding:14px;font-family:'Courier New',monospace;color:#000}
+.rh{text-align:center;border-bottom:2px dashed #000;padding-bottom:6px;margin-bottom:8px}
+.rh h2{margin:0;font-size:1.1rem}
+.rh p,.rm{font-size:.75rem;margin:2px 0;line-height:1.4}
+.rt{width:100%;border-collapse:collapse;font-size:.75rem;margin:8px 0}
+.rt th{border-top:1px dashed #000;border-bottom:1px dashed #000;padding:4px 2px;text-align:left}
+.rt td{padding:3px 2px}
+.tr{text-align:right}
+.tot{border-top:1px dashed #000;padding-top:6px;font-size:.78rem;line-height:1.5}
+.frow{display:flex;justify-content:space-between}
+.gt{font-weight:bold;font-size:.92rem;border-top:1px solid #000;border-bottom:2px double #000;padding:3px 0;margin:3px 0}
+.rf{text-align:center;border-top:1px dashed #000;padding-top:6px;margin-top:8px;font-size:.72rem}
+.exp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+@media print{body *{visibility:hidden}#receipt-area,#receipt-area *{visibility:visible}#receipt-area{position:absolute;left:0;top:0;width:100%;max-width:100%;border:none}}
+</style>
 </head>
 <body>
-  <div id="app"></div>
+<div class="wrap">
+  <div class="top">
+    <div><h1 style="display:inline">G TO G ONLINE SHOP</h1><span class="badge">Kwacha (ZMW)</span></div>
+    <button class="btn" style="background:#111;color:#fff" onclick="toggleFS()">[ ] Full Screen</button>
+  </div>
+  <div class="grid">
+    <div class="panel" style="border-top:4px solid #198A00">
+      <div class="meta">
+        <div class="fg"><label>Shop Address</label><input id="sAddr" value="Plot 2374, Kelvin Siwale Rd, Lusaka" oninput="calc()"></div>
+        <div class="fg"><label>Shop Phone</label><input id="sPhone" value="+260 970 000 000" oninput="calc()"></div>
+        <div class="fg"><label>Customer Name</label><input id="cName" placeholder="Customer Name" oninput="calc()"></div>
+        <div class="fg"><label>Customer Phone</label><input id="cPhone" placeholder="0977 000 000" oninput="calc()"></div>
+      </div>
+      <div class="tscroll">
+        <table class="ot">
+          <thead><tr><th>#</th><th>Type of Cloth</th><th>Colour</th><th>Qty</th><th>Price/Cloth</th><th class="tr">Subtotal</th><th></th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <button class="btn btn-add" onclick="addRow()">+ Add Another Type of Cloth</button>
+      <div class="pay">
+        <div class="fg"><label>Currency</label><select id="curr" onchange="calc()"><option value="ZMW">Kwacha (ZMW)</option><option value="K">Kwacha (K)</option><option value="USD">USD ($)</option></select></div>
+        <div class="fg"><label>Payment</label><select id="payM" onchange="calc()"><option>Airtel Money</option><option>MTN MoMo</option><option>Zamtel Kwacha</option><option>Cash</option><option>Bank Transfer</option></select></div>
+        <div class="fg"><label>Delivery</label><input type="number" id="deliv" value="0" min="0" oninput="calc()"></div>
+        <div class="fg"><label>Discount</label><input type="number" id="disc" value="0" min="0" oninput="calc()"></div>
+        <div class="fg"><label>Amount Paid</label><input type="number" id="paid" placeholder="0.00" min="0" oninput="calc()"></div>
+      </div>
+      <div class="act">
+        <button class="btn" style="background:#198A00;color:#fff" onclick="genRec()">Submit & Generate Receipt</button>
+        <button class="btn" style="background:#ddd;color:#222" onclick="resetAll()">Clear / Next</button>
+      </div>
+    </div>
+    <div class="panel" style="border-top:4px solid #EF7D00">
+      <div class="rscroll">
+        <div id="receipt-area" class="rbox">
+          <div class="rh">
+            <h2>G TO G ONLINE SHOP</h2>
+            <p id="rAddr">Plot 2374, Kelvin Siwale Rd, Lusaka</p>
+            <p>Tel: <span id="rPhone">+260 970 000 000</span></p>
+          </div>
+          <div class="rm">
+            <div><b>Receipt No:</b> <span id="rNo"></span></div>
+            <div><b>Date:</b> <span id="rDate"></span></div>
+            <div><b>Customer:</b> <span id="rCust">Walk-in Customer</span></div>
+            <div><b>Phone:</b> <span id="rCPhone">N/A</span></div>
+            <div><b>Payment:</b> <span id="rPay">Airtel Money</span></div>
+          </div>
+          <table class="rt">
+            <thead><tr><th>Item & Colour</th><th class="tr">Qty</th><th class="tr">Price</th><th class="tr">Total</th></tr></thead>
+            <tbody id="rBody"></tbody>
+          </table>
+          <div class="tot">
+            <div class="frow"><span>Total Clothes:</span><span id="rPcs">0</span></div>
+            <div class="frow"><span>Subtotal:</span><span id="rSub">ZMW 0.00</span></div>
+            <div class="frow"><span>Delivery:</span><span id="rDel">ZMW 0.00</span></div>
+            <div class="frow"><span>Discount:</span><span id="rDis">- ZMW 0.00</span></div>
+            <div class="frow gt"><span>TOTAL BILL:</span><span id="rTot">ZMW 0.00</span></div>
+            <div class="frow"><span>Amount Paid:</span><span id="rPaid">ZMW 0.00</span></div>
+            <div class="frow"><b id="bLbl">Balance Due:</b><b id="rBal">ZMW 0.00</b></div>
+          </div>
+          <div class="rf">
+            <p>Thank you for shopping at G to G Online Shop!</p>
+            <p>Exchange within 48 hours with receipt.</p>
+          </div>
+        </div>
+      </div>
+      <div class="exp">
+        <button class="btn" style="background:#EF7D00;color:#fff" onclick="saveImg()">Save Photo</button>
+        <button class="btn" style="background:#DE2010;color:#fff" onclick="savePdf()">Save PDF</button>
+        <button class="btn" style="background:#111;color:#fff" onclick="window.print()">Print</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const CLOTHS=['-- Select Cloth --','T-Shirt','Polo Shirt','Formal Shirt','Blouse / Top','Jeans','Trousers / Chinos','Dress','Skirt','Suit','Blazer / Coat','Jacket / Hoodie','Sweater','Shorts','Chitenge Outfit','Tracksuit','Kids Wear','Shoes / Sneakers','Underwear / Socks','Other Cloth'];
+const COLORS=['-- Colour --','Black','White','Blue','Navy Blue','Red','Green','Orange','Yellow','Grey','Brown','Beige','Pink','Purple','Multi-Color'];
 
-  <script>
-    var CLOTH_TYPES = [
-      '-- Select Type of Cloth --',
-      'T-Shirt',
-      'Polo Shirt',
-      'Formal Shirt',
-      'Blouse / Top',
-      'Jeans',
-      'Trousers / Chinos',
-      'Dress',
-      'Skirt',
-      'Suit (2-Piece / 3-Piece)',
-      'Blazer / Coat',
-      'Jacket / Hoodie',
-      'Sweater / Cardigan',
-      'Shorts',
-      'Chitenge Outfit',
-      'Tracksuit / Sportswear',
-      'Kids Wear',
-      'Shoes / Sneakers',
-      'Underwear / Socks',
-      'Other Clothing Item'
-    ];
+function toggleFS(){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen();}
+function newNo(){document.getElementById('rNo').textContent='GTG-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.floor(1000+Math.random()*9000);}
+function fmt(n){return document.getElementById('curr').value+' '+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function mkSel(arr,cls){const s=document.createElement('select');s.className=cls;s.onchange=calc;arr.forEach(v=>{const o=document.createElement('option');o.value=v.startsWith('--')?'':v;o.textContent=v;s.appendChild(o);});return s;}
 
-    var CLOTH_COLORS = [
-      '-- Colour --',
-      'Black',
-      'White',
-      'Blue',
-      'Navy Blue',
-      'Sky Blue',
-      'Red',
-      'Maroon',
-      'Green',
-      'Olive Green',
-      'Orange',
-      'Yellow',
-      'Grey',
-      'Brown',
-      'Beige / Cream',
-      'Pink',
-      'Purple',
-      'Multi-Color'
-    ];
-
-    function el(tag, props, children) {
-      var node = document.createElement(tag);
-      if (props) {
-        Object.keys(props).forEach(function(k) {
-          if (k === 'className') node.className = props[k];
-          else if (k === 'textContent') node.textContent = props[k];
-          else if (k.indexOf('on') === 0) node[k] = props[k];
-          else node.setAttribute(k, props[k]);
-        });
-      }
-      if (children) {
-        children.forEach(function(c) {
-          if (typeof c === 'string') node.appendChild(document.createTextNode(c));
-          else if (c) node.appendChild(c);
-        });
-      }
-      return node;
-    }
-
-    function makeField(labelText, inputEl) {
-      return el('div', { className: 'form-group' }, [
-        el('label', { textContent: labelText }),
-        inputEl
-      ]);
-    }
-
-    function makeSelect(id, options, onChangeFn) {
-      var sel = el('select', { id: id, onchange: onChangeFn });
-      options.forEach(function(opt) {
-        var val = (opt.indexOf('--') === 0) ? '' : opt;
-        sel.appendChild(el('option', { value: val, textContent: opt }));
-      });
-      return sel;
-    }
-
-    function buildUI() {
-      var root = document.getElementById('app');
-
-      var topBar = el('div', { className: 'top-bar' }, [
-        el('div', { className: 'top-bar-left' }, [
-          el('h1', { textContent: 'G TO G ONLINE SHOP' }),
-          el('span', { className: 'badge', textContent: 'Currency: Zambian Kwacha (ZMW)' })
-        ]),
-        el('button', {
-          type: 'button',
-          className: 'btn-fullscreen',
-          textContent: '[ ] Full Screen Presentation',
-          onclick: toggleFullScreen
-        })
-      ]);
-
-      var metaGrid = el('div', { className: 'meta-grid' }, [
-        makeField('Shop Address', el('input', {
-          type: 'text',
-          id: 'shopAddress',
+function addRow(){
+  const tb=document.getElementById('tbody');
+  const tr=document.createElement('tr');
+  const td1=document.createElement('td');td1.className='rn';td1.style.fontWeight='bold';
+  const td2=document.createElement('td');td2.appendChild(mkSel(CLOTHS,'ct'));
+  const td3=document.createElement('td');td3.appendChild(mkSel(COLORS,'cc'));
+  const td4=document.createElement('td');const iq=document.createElement('input');iq.type='number';iq.className='cq';iq.min='0';iq.placeholder='0';iq.oninput=calc;td4.appendChild(iq);
