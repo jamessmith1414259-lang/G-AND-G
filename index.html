@@ -9,39 +9,45 @@
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 html,body{margin:0;padding:0;width:100vw;height:100vh;overflow:hidden;background:#eef1f5;color:#222}
-.wrap{display:flex;flex-direction:column;width:100%;height:100%;padding:10px;gap:10px}
-.top{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:8px 14px;border-radius:8px;border-left:6px solid #198A00;box-shadow:0 2px 5px rgba(0,0,0,.05)}
-.top h1{margin:0;font-size:1.2rem;color:#198A00;display:inline}
-.badge{background:#EF7D00;color:#fff;padding:3px 10px;border-radius:20px;font-size:.78rem;font-weight:bold;margin-left:10px}
-.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;flex:1;min-height:0}
-.panel{background:#fff;border-radius:8px;padding:12px;display:flex;flex-direction:column;min-height:0;box-shadow:0 2px 6px rgba(0,0,0,.06)}
-.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.wrap{display:flex;flex-direction:column;width:100%;height:100%;padding:8px 12px;gap:8px}
+.top{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:7px 14px;border-radius:8px;border-left:6px solid #198A00;box-shadow:0 2px 5px rgba(0,0,0,.05)}
+.top h1{margin:0;font-size:1.15rem;color:#198A00;display:inline}
+.badge{background:#EF7D00;color:#fff;padding:3px 10px;border-radius:20px;font-size:.75rem;font-weight:bold;margin-left:10px}
+.grid{display:grid;grid-template-columns:245px 1.45fr 1fr;gap:10px;flex:1;min-height:0}
+.panel{background:#fff;border-radius:8px;padding:10px;display:flex;flex-direction:column;min-height:0;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.ptitle{font-size:.85rem;font-weight:bold;margin:0 0 6px 0;padding-bottom:5px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+#clothing-section{overflow-y:auto;flex:1;padding-right:3px}
+.sec-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.sec-item{background:#f8f9fa;border:1px solid #e0e4e8;border-left:4px solid #198A00;border-radius:5px;padding:6px 8px;font-size:.76rem;font-weight:600;cursor:pointer;transition:all .15s;line-height:1.25}
+.sec-item:hover{background:#e8f5e9;border-color:#198A00;transform:translateX(2px)}
+.sec-num{color:#EF7D00;font-weight:bold;margin-right:4px}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
 .fg{display:flex;flex-direction:column}
-label{font-size:.68rem;font-weight:bold;color:#555;margin-bottom:2px;text-transform:uppercase}
-input,select{padding:5px 6px;border:1px solid #ccc;border-radius:4px;font-size:.8rem;width:100%;background:#fff}
-.tscroll{flex:1;overflow-y:auto;border:1px solid #ddd;border-radius:5px;margin-bottom:8px}
+label{font-size:.66rem;font-weight:bold;color:#555;margin-bottom:2px;text-transform:uppercase}
+input,select{padding:4px 6px;border:1px solid #ccc;border-radius:4px;font-size:.78rem;width:100%;background:#fff}
+.tscroll{flex:1;overflow-y:auto;border:1px solid #ddd;border-radius:5px;margin-bottom:6px}
 table.ot{width:100%;border-collapse:collapse}
-table.ot th{position:sticky;top:0;background:#111;color:#fff;padding:6px;font-size:.75rem;text-align:left;z-index:2}
-table.ot td{padding:4px;border-bottom:1px solid #eee}
-.btn{padding:8px 10px;border:none;border-radius:5px;font-weight:bold;cursor:pointer;font-size:.82rem}
-.btn-add{background:#e8f5e9;color:#198A00;border:1px dashed #198A00;width:100%;margin-bottom:8px;padding:6px}
-.btn-del{background:#ffebee;color:#DE2010;padding:3px 7px;border:none;border-radius:4px;cursor:pointer;font-weight:bold}
-.pay{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:8px}
-.act{display:grid;grid-template-columns:2fr 1fr;gap:8px}
-.rscroll{flex:1;overflow-y:auto;background:#f8f9fa;border:1px solid #ddd;border-radius:5px;padding:10px;display:flex;justify-content:center;align-items:flex-start}
-.rbox{width:100%;max-width:390px;background:#fff;border:1px solid #bbb;padding:14px;font-family:'Courier New',monospace;color:#000}
-.rh{text-align:center;border-bottom:2px dashed #000;padding-bottom:6px;margin-bottom:8px}
-.rh h2{margin:0;font-size:1.1rem}
-.rh p,.rm{font-size:.75rem;margin:2px 0;line-height:1.4}
-.rt{width:100%;border-collapse:collapse;font-size:.74rem;margin:8px 0}
+table.ot th{position:sticky;top:0;background:#111;color:#fff;padding:5px;font-size:.72rem;text-align:left;z-index:2}
+table.ot td{padding:3px 4px;border-bottom:1px solid #eee}
+.btn{padding:7px 10px;border:none;border-radius:5px;font-weight:bold;cursor:pointer;font-size:.8rem}
+.btn-add{background:#e8f5e9;color:#198A00;border:1px dashed #198A00;width:100%;margin-bottom:6px;padding:5px}
+.btn-del{background:#ffebee;color:#DE2010;padding:3px 6px;border:none;border-radius:4px;cursor:pointer;font-weight:bold;font-size:.72rem}
+.pay{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:6px}
+.act{display:grid;grid-template-columns:2fr 1fr;gap:6px}
+.rscroll{flex:1;overflow-y:auto;background:#f8f9fa;border:1px solid #ddd;border-radius:5px;padding:8px;display:flex;justify-content:center;align-items:flex-start}
+.rbox{width:100%;max-width:370px;background:#fff;border:1px solid #bbb;padding:12px;font-family:'Courier New',monospace;color:#000}
+.rh{text-align:center;border-bottom:2px dashed #000;padding-bottom:6px;margin-bottom:6px}
+.rh h2{margin:0;font-size:1.05rem}
+.rh p,.rm{font-size:.72rem;margin:2px 0;line-height:1.35}
+.rt{width:100%;border-collapse:collapse;font-size:.72rem;margin:6px 0}
 .rt th{border-top:1px dashed #000;border-bottom:1px dashed #000;padding:4px 2px;text-align:left}
 .rt td{padding:3px 2px;vertical-align:top}
 .tr{text-align:right}
-.tot{border-top:1px dashed #000;padding-top:6px;font-size:.78rem;line-height:1.5}
+.tot{border-top:1px dashed #000;padding-top:5px;font-size:.75rem;line-height:1.45}
 .frow{display:flex;justify-content:space-between}
-.gt{font-weight:bold;font-size:.92rem;border-top:1px solid #000;border-bottom:2px double #000;padding:3px 0;margin:3px 0}
-.rf{text-align:center;border-top:1px dashed #000;padding-top:6px;margin-top:8px;font-size:.72rem}
-.exp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+.gt{font-weight:bold;font-size:.88rem;border-top:1px solid #000;border-bottom:2px double #000;padding:3px 0;margin:3px 0}
+.rf{text-align:center;border-top:1px dashed #000;padding-top:5px;margin-top:6px;font-size:.7rem}
+.exp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px}
 @media print{body *{visibility:hidden}#receipt-area,#receipt-area *{visibility:visible}#receipt-area{position:absolute;left:0;top:0;width:100%;max-width:100%;border:none}}
 </style>
 </head>
@@ -52,6 +58,15 @@ table.ot td{padding:4px;border-bottom:1px solid #eee}
     <button class="btn" style="background:#111;color:#fff" onclick="toggleFS()">[ ] Full Screen</button>
   </div>
   <div class="grid">
+    <!-- COLUMN 1: #clothing-section LIST -->
+    <div class="panel" style="border-top:4px solid #111">
+      <div class="ptitle"><span>#clothing-section (14)</span><span style="font-size:.7rem;color:#198A00">Click to Add</span></div>
+      <div id="clothing-section">
+        <ul class="sec-list" id="secList"></ul>
+      </div>
+    </div>
+
+    <!-- COLUMN 2: ORDER QUESTIONNAIRE -->
     <div class="panel" style="border-top:4px solid #198A00">
       <div class="meta">
         <div class="fg"><label>Shop Address</label><input id="sAddr" value="Plot 2374, Kelvin Siwale Rd, Lusaka" oninput="calc()"></div>
@@ -61,7 +76,7 @@ table.ot td{padding:4px;border-bottom:1px solid #eee}
       </div>
       <div class="tscroll">
         <table class="ot">
-          <thead><tr><th>#</th><th>Clothing Section (14 Sections)</th><th>Colour</th><th>Qty</th><th>Price/Cloth</th><th class="tr">Subtotal</th><th></th></tr></thead>
+          <thead><tr><th>#</th><th>Clothing Section</th><th>Colour</th><th>Qty</th><th>Price</th><th class="tr">Sub</th><th></th></tr></thead>
           <tbody id="tbody"></tbody>
         </table>
       </div>
@@ -78,6 +93,8 @@ table.ot td{padding:4px;border-bottom:1px solid #eee}
         <button class="btn" style="background:#ddd;color:#222" onclick="resetAll()">Clear / Next</button>
       </div>
     </div>
+
+    <!-- COLUMN 3: OFFICIAL RECEIPT -->
     <div class="panel" style="border-top:4px solid #EF7D00">
       <div class="rscroll">
         <div id="receipt-area" class="rbox">
@@ -120,9 +137,9 @@ table.ot td{padding:4px;border-bottom:1px solid #eee}
     </div>
   </div>
 </div>
+
 <script>
-const CLOTHS=[
-  '-- Select Clothing Section --',
+const SECTIONS=[
   "Ladies' Dresses",
   "Ladies' Tops (Nylon tops, crop tops, tank tops)",
   "Ladies' Trousers and Jeans",
@@ -138,14 +155,5 @@ const CLOTHS=[
   "Men's T-shirts, Polo Shirts and Shirts",
   "Men's Trousers, Jeans and Shorts"
 ];
-const COLORS=['-- Colour --','Black','White','Blue','Navy Blue','Red','Green','Orange','Yellow','Grey','Brown','Beige','Pink','Purple','Multi-Color'];
 
-function toggleFS(){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen();}
-function newNo(){document.getElementById('rNo').textContent='GTG-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.floor(1000+Math.random()*9000);}
-function fmt(n){return document.getElementById('curr').value+' '+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
-function mkSel(arr,cls){const s=document.createElement('select');s.className=cls;s.onchange=calc;arr.forEach(v=>{const o=document.createElement('option');o.value=v.startsWith('--')?'':v;o.textContent=v;s.appendChild(o);});return s;}
-
-function addRow(){
-  const tb=document.getElementById('tbody');
-  const tr=document.createElement('tr');
-  const td1=document.createElement('td');td1.className='rn';td1.style.fontWeight='bold';
+  
