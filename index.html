@@ -3,61 +3,75 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>G to G Online Shop - Single Page POS</title>
+<title>G to G Online Shop - POS & Receipt Generator</title>
 <script src="https://cloudflare.com"></script>
 <script src="https://cloudflare.com"></script>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 html,body{margin:0;padding:0;width:100vw;height:100vh;overflow:hidden;background:#eef1f5;color:#222}
-.wrap{display:flex;flex-direction:column;width:100%;height:100%;padding:8px 12px;gap:8px}
-.top{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:7px 14px;border-radius:8px;border-left:6px solid #198A00;box-shadow:0 2px 5px rgba(0,0,0,.05)}
-.top h1{margin:0;font-size:1.15rem;color:#198A00;display:inline}
-.badge{background:#EF7D00;color:#fff;padding:3px 10px;border-radius:20px;font-size:.75rem;font-weight:bold;margin-left:10px}
-.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:10px;flex:1;min-height:0}
-.panel{background:#fff;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;min-height:0;box-shadow:0 2px 6px rgba(0,0,0,.06)}
-#clothing-section{background:#f8f9fa;border:1px solid #e0e4e8;border-radius:6px;padding:6px 8px;margin-bottom:8px}
-.sec-head{font-size:.72rem;font-weight:bold;color:#198A00;text-transform:uppercase;margin-bottom:5px;display:flex;justify-content:space-between}
-.sec-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:3px;max-height:130px;overflow-y:auto}
-.sec-item{background:#fff;border:1px solid #dcdfe4;border-left:3px solid #198A00;border-radius:4px;padding:4px 8px;font-size:.74rem;font-weight:600;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{display:flex;flex-direction:column;width:100%;height:100%;padding:10px 14px;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:8px 16px;border-radius:8px;border-left:6px solid #198A00;box-shadow:0 2px 5px rgba(0,0,0,.05);flex-shrink:0}
+.top h1{margin:0;font-size:1.25rem;color:#198A00;display:inline}
+.badge{background:#EF7D00;color:#fff;padding:3px 10px;border-radius:20px;font-size:.78rem;font-weight:bold;margin-left:10px}
+.main{display:grid;grid-template-columns:340px 1fr;gap:12px;flex:1;min-height:0}
+.panel{background:#fff;border-radius:8px;padding:12px;display:flex;flex-direction:column;min-height:0;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.ptitle{font-size:.82rem;font-weight:bold;color:#198A00;text-transform:uppercase;margin:0 0 8px 0;padding-bottom:6px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;flex-shrink:0}
+.sec-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-between;flex:1;overflow-y:auto;gap:4px}
+.sec-item{background:#f8f9fa;border:1px solid #dcdfe4;border-left:4px solid #198A00;border-radius:5px;padding:6px 10px;font-size:.78rem;font-weight:600;cursor:pointer;display:flex;align-items:center}
 .sec-item:hover{background:#e8f5e9;border-color:#198A00}
-.sec-num{color:#EF7D00;font-weight:bold;margin-right:6px}
-.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
+.sec-num{color:#EF7D00;font-weight:bold;min-width:24px}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px;flex-shrink:0}
 .fg{display:flex;flex-direction:column}
-label{font-size:.65rem;font-weight:bold;color:#555;margin-bottom:2px;text-transform:uppercase}
-input,select{padding:4px 6px;border:1px solid #ccc;border-radius:4px;font-size:.78rem;width:100%;background:#fff}
-.tscroll{flex:1;overflow-y:auto;border:1px solid #ddd;border-radius:5px;margin-bottom:6px}
+label{font-size:.68rem;font-weight:bold;color:#555;margin-bottom:2px;text-transform:uppercase}
+input,select{padding:5px 7px;border:1px solid #ccc;border-radius:4px;font-size:.82rem;width:100%;background:#fff}
+.tscroll{flex:1;overflow-y:auto;border:1px solid #ddd;border-radius:6px;margin-bottom:8px}
 table.ot{width:100%;border-collapse:collapse}
-table.ot th{position:sticky;top:0;background:#111;color:#fff;padding:5px;font-size:.72rem;text-align:left;z-index:2}
-table.ot td{padding:3px 4px;border-bottom:1px solid #eee}
-.btn{padding:7px 10px;border:none;border-radius:5px;font-weight:bold;cursor:pointer;font-size:.8rem}
-.btn-add{background:#e8f5e9;color:#198A00;border:1px dashed #198A00;width:100%;margin-bottom:6px;padding:4px;font-size:.76rem}
-.btn-del{background:#ffebee;color:#DE2010;padding:2px 6px;border:none;border-radius:4px;cursor:pointer;font-weight:bold;font-size:.72rem}
-.pay{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:6px}
-.act{display:grid;grid-template-columns:2fr 1fr;gap:6px}
-.rscroll{flex:1;overflow-y:auto;background:#f8f9fa;border:1px solid #ddd;border-radius:5px;padding:8px;display:flex;justify-content:center;align-items:flex-start}
-.rbox{width:100%;max-width:380px;background:#fff;border:1px solid #bbb;padding:12px;font-family:'Courier New',monospace;color:#000}
-.rh{text-align:center;border-bottom:2px dashed #000;padding-bottom:6px;margin-bottom:6px}
-.rh h2{margin:0;font-size:1.05rem}
-.rh p,.rm{font-size:.72rem;margin:2px 0;line-height:1.35}
-.rt{width:100%;border-collapse:collapse;font-size:.72rem;margin:6px 0}
+table.ot th{position:sticky;top:0;background:#111;color:#fff;padding:7px;font-size:.76rem;text-align:left;z-index:2}
+table.ot td{padding:4px 6px;border-bottom:1px solid #eee}
+.btn{padding:8px 12px;border:none;border-radius:6px;font-weight:bold;cursor:pointer;font-size:.84rem}
+.btn-add{background:#e8f5e9;color:#198A00;border:1px dashed #198A00;width:100%;margin-bottom:8px;padding:6px;flex-shrink:0}
+.btn-del{background:#ffebee;color:#DE2010;padding:4px 8px;border:none;border-radius:4px;cursor:pointer;font-weight:bold;font-size:.75rem}
+.pay{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:8px;flex-shrink:0}
+.act{display:grid;grid-template-columns:2.5fr 1fr;gap:8px;flex-shrink:0}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:999;justify-content:center;align-items:center;padding:16px}
+.modal.open{display:flex}
+.mcard{background:#fff;border-radius:10px;padding:16px;max-width:430px;width:100%;max-height:95vh;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.mtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #eee}
+.rscroll{overflow-y:auto;flex:1;padding:4px;background:#f8f9fa;border:1px solid #ddd;border-radius:6px}
+.rbox{width:100%;background:#fff;padding:14px;font-family:'Courier New',monospace;color:#000}
+.rh{text-align:center;border-bottom:2px dashed #000;padding-bottom:6px;margin-bottom:8px}
+.rh h2{margin:0;font-size:1.1rem}
+.rh p,.rm{font-size:.75rem;margin:2px 0;line-height:1.4}
+.rt{width:100%;border-collapse:collapse;font-size:.74rem;margin:8px 0}
 .rt th{border-top:1px dashed #000;border-bottom:1px dashed #000;padding:4px 2px;text-align:left}
 .rt td{padding:3px 2px;vertical-align:top}
 .tr{text-align:right}
-.tot{border-top:1px dashed #000;padding-top:5px;font-size:.75rem;line-height:1.45}
+.tot{border-top:1px dashed #000;padding-top:6px;font-size:.78rem;line-height:1.5}
 .frow{display:flex;justify-content:space-between}
-.gt{font-weight:bold;font-size:.88rem;border-top:1px solid #000;border-bottom:2px double #000;padding:3px 0;margin:3px 0}
-.rf{text-align:center;border-top:1px dashed #000;padding-top:5px;margin-top:6px;font-size:.7rem}
-.exp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px}
-@media print{body *{visibility:hidden}#receipt-area,#receipt-area *{visibility:visible}#receipt-area{position:absolute;left:0;top:0;width:100%;max-width:100%;border:none}}
+.gt{font-weight:bold;font-size:.92rem;border-top:1px solid #000;border-bottom:2px double #000;padding:3px 0;margin:3px 0}
+.rf{text-align:center;border-top:1px dashed #000;padding-top:6px;margin-top:8px;font-size:.72rem}
+.exp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px;flex-shrink:0}
+@media print{body *{visibility:hidden}#receipt-area,#receipt-area *{visibility:visible}#receipt-area{position:fixed;left:0;top:0;width:100%;background:#fff}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div><h1>G TO G ONLINE SHOP</h1><span class="badge">Kwacha (ZMW)</span></div>
-    <button class="btn" style="background:#111;color:#fff" onclick="toggleFS()">[ ] Full Screen</button>
+    <div><h1>G TO G ONLINE SHOP</h1><span class="badge">Currency: Kwacha (ZMW)</span></div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span style="font-weight:bold;font-size:.95rem;color:#198A00">Live Total: <span id="liveTot">ZMW 0.00</span></span>
+      <button class="btn" style="background:#111;color:#fff;padding:6px 12px" onclick="toggleFS()">[ ] Full Screen</button>
+    </div>
   </div>
-  <div class="grid">
+
+  <div class="main">
+    <!-- LEFT: 14 ORDERED CLOTHING SECTIONS (LINES 1-14) -->
+    <div class="panel" style="border-top:4px solid #111">
+      <div class="ptitle"><span>Clothing Sections (Lines 1 – 14)</span><span style="color:#EF7D00">Click to Add</span></div>
+      <ol class="sec-list" id="secList"></ol>
+    </div>
+
+    <!-- RIGHT: FULL-WIDTH ORDER QUESTIONNAIRE -->
     <div class="panel" style="border-top:4px solid #198A00">
       <div class="meta">
         <div class="fg"><label>Shop Address</label><input id="sAddr" value="Plot 2374, Kelvin Siwale Rd, Lusaka" oninput="calc()"></div>
@@ -66,90 +80,68 @@ table.ot td{padding:3px 4px;border-bottom:1px solid #eee}
         <div class="fg"><label>Customer Phone</label><input id="cPhone" placeholder="0977 000 000" oninput="calc()"></div>
       </div>
 
-      <div id="clothing-section">
-        <div class="sec-head"><span>Clothing Shop – 14 Main Sections (Lines 1 – 14)</span><span>Click to Add</span></div>
-        <ol class="sec-list" id="secList"></ol>
-      </div>
-
       <div class="tscroll">
         <table class="ot">
-          <thead><tr><th>#</th><th>Clothing Section</th><th>Colour</th><th>Qty</th><th>Price</th><th class="tr">Sub</th><th></th></tr></thead>
+          <thead><tr><th style="width:32px">#</th><th>Clothing Section</th><th style="width:130px">Colour</th><th style="width:70px">Qty</th><th style="width:100px">Price / Cloth</th><th class="tr" style="width:95px">Subtotal</th><th style="width:36px"></th></tr></thead>
           <tbody id="tbody"></tbody>
         </table>
       </div>
+
       <button class="btn btn-add" onclick="addRow()">+ Add Another Type of Cloth</button>
+
       <div class="pay">
         <div class="fg"><label>Currency</label><select id="curr" onchange="calc()"><option value="ZMW">Kwacha (ZMW)</option><option value="K">Kwacha (K)</option><option value="USD">USD ($)</option></select></div>
-        <div class="fg"><label>Payment</label><select id="payM" onchange="calc()"><option>Airtel Money</option><option>MTN MoMo</option><option>Zamtel Kwacha</option><option>Cash</option><option>Bank Transfer</option></select></div>
-        <div class="fg"><label>Delivery</label><input type="number" id="deliv" value="0" min="0" oninput="calc()"></div>
+        <div class="fg"><label>Payment Method</label><select id="payM" onchange="calc()"><option>Airtel Money</option><option>MTN MoMo</option><option>Zamtel Kwacha</option><option>Cash</option><option>Bank Transfer</option></select></div>
+        <div class="fg"><label>Delivery Fee</label><input type="number" id="deliv" value="0" min="0" oninput="calc()"></div>
         <div class="fg"><label>Discount</label><input type="number" id="disc" value="0" min="0" oninput="calc()"></div>
-        <div class="fg"><label>Amount Paid</label><input type="number" id="paid" placeholder="0.00" min="0" oninput="calc()"></div>
+        <div class="fg"><label style="color:#198A00">Amount Paid</label><input type="number" id="paid" placeholder="0.00" min="0" oninput="calc()"></div>
       </div>
-      <div class="act">
-        <button class="btn" style="background:#198A00;color:#fff" onclick="genRec()">Submit & Generate Receipt</button>
-        <button class="btn" style="background:#ddd;color:#222" onclick="resetAll()">Clear / Next</button>
-      </div>
-    </div>
 
-    <div class="panel" style="border-top:4px solid #EF7D00">
-      <div class="rscroll">
-        <div id="receipt-area" class="rbox">
-          <div class="rh">
-            <h2>G TO G ONLINE SHOP</h2>
-            <p id="rAddr">Plot 2374, Kelvin Siwale Rd, Lusaka</p>
-            <p>Tel: <span id="rPhone">+260 970 000 000</span></p>
-          </div>
-          <div class="rm">
-            <div><b>Receipt No:</b> <span id="rNo"></span></div>
-            <div><b>Date:</b> <span id="rDate"></span></div>
-            <div><b>Customer:</b> <span id="rCust">Walk-in Customer</span></div>
-            <div><b>Phone:</b> <span id="rCPhone">N/A</span></div>
-            <div><b>Payment:</b> <span id="rPay">Airtel Money</span></div>
-          </div>
-          <table class="rt">
-            <thead><tr><th>Item & Colour</th><th class="tr">Qty</th><th class="tr">Price</th><th class="tr">Total</th></tr></thead>
-            <tbody id="rBody"></tbody>
-          </table>
-          <div class="tot">
-            <div class="frow"><span>Total Clothes:</span><span id="rPcs">0</span></div>
-            <div class="frow"><span>Subtotal:</span><span id="rSub">ZMW 0.00</span></div>
-            <div class="frow"><span>Delivery:</span><span id="rDel">ZMW 0.00</span></div>
-            <div class="frow"><span>Discount:</span><span id="rDis">- ZMW 0.00</span></div>
-            <div class="frow gt"><span>TOTAL BILL:</span><span id="rTot">ZMW 0.00</span></div>
-            <div class="frow"><span>Amount Paid:</span><span id="rPaid">ZMW 0.00</span></div>
-            <div class="frow"><b id="bLbl">Balance Due:</b><b id="rBal">ZMW 0.00</b></div>
-          </div>
-          <div class="rf">
-            <p>Thank you for shopping at G to G Online Shop!</p>
-            <p>Exchange within 48 hours with receipt.</p>
-          </div>
-        </div>
-      </div>
-      <div class="exp">
-        <button class="btn" style="background:#EF7D00;color:#fff" onclick="saveImg()">Save Photo</button>
-        <button class="btn" style="background:#DE2010;color:#fff" onclick="savePdf()">Save PDF</button>
-        <button class="btn" style="background:#111;color:#fff" onclick="window.print()">Print</button>
+      <div class="act">
+        <button class="btn" style="background:#198A00;color:#fff;font-size:.95rem" onclick="openReceipt()">Submit & Create Receipt</button>
+        <button class="btn" style="background:#ddd;color:#222" onclick="resetAll()">Clear / Next</button>
       </div>
     </div>
   </div>
 </div>
 
-<script>
-const SECTIONS=[
-  "Ladies' Dresses",
-  "Ladies' Tops (Nylon tops, crop tops, tank tops)",
-  "Ladies' Trousers and Jeans",
-  "Ladies' Skirts and Shorts",
-  "Ladies' Leggings and Tights",
-  "Ladies' Sweaters, Hoodies and Jackets",
-  "Ladies' Blouses and Shirts",
-  "Children's Dresses and Rompers",
-  "Children's T-shirts and Tops",
-  "Children's Trousers, Jeans and Shorts",
-  "Children's Sweaters and Jackets",
-  "Children's Pyjamas and Innerwear",
-  "Men's T-shirts, Polo Shirts and Shirts",
-  "Men's Trousers, Jeans and Shorts"
-];
-
-const CLOTHS=['-- Select Section --',...SECTIONS];
+<!-- POP-UP RECEIPT MODAL (APPEARS ON SUBMIT & CREATE RECEIPT) -->
+<div class="modal" id="recModal">
+  <div class="mcard">
+    <div class="mtop">
+      <strong style="color:#198A00">Official Customer Receipt</strong>
+      <button class="btn" style="background:#eee;color:#222;padding:4px 10px" onclick="closeReceipt()">Close X</button>
+    </div>
+    <div class="rscroll">
+      <div id="receipt-area" class="rbox">
+        <div class="rh">
+          <h2>G TO G ONLINE SHOP</h2>
+          <p id="rAddr">Plot 2374, Kelvin Siwale Rd, Lusaka</p>
+          <p>Tel: <span id="rPhone">+260 970 000 000</span></p>
+        </div>
+        <div class="rm">
+          <div><b>Receipt No:</b> <span id="rNo"></span></div>
+          <div><b>Date:</b> <span id="rDate"></span></div>
+          <div><b>Customer:</b> <span id="rCust">Walk-in Customer</span></div>
+          <div><b>Phone:</b> <span id="rCPhone">N/A</span></div>
+          <div><b>Payment:</b> <span id="rPay">Airtel Money</span></div>
+        </div>
+        <table class="rt">
+          <thead><tr><th>Item & Colour</th><th class="tr">Qty</th><th class="tr">Price</th><th class="tr">Total</th></tr></thead>
+          <tbody id="rBody"></tbody>
+        </table>
+        <div class="tot">
+          <div class="frow"><span>Total Clothes:</span><span id="rPcs">0</span></div>
+          <div class="frow"><span>Subtotal:</span><span id="rSub">ZMW 0.00</span></div>
+          <div class="frow"><span>Delivery:</span><span id="rDel">ZMW 0.00</span></div>
+          <div class="frow"><span>Discount:</span><span id="rDis">- ZMW 0.00</span></div>
+          <div class="frow gt"><span>TOTAL BILL:</span><span id="rTot">ZMW 0.00</span></div>
+          <div class="frow"><span>Amount Paid:</span><span id="rPaid">ZMW 0.00</span></div>
+          <div class="frow"><b id="bLbl">Balance Due:</b><b id="rBal">ZMW 0.00</b></div>
+        </div>
+        <div class="rf">
+          <p>Thank you for shopping at G to G Online Shop!</p>
+          <p>Exchange within 48 hours with receipt.</p>
+        </div>
+      </div>
+    </div>
