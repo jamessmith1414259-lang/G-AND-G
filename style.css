@@ -1,3 +1,13 @@
+(function() {
+  function loadLib(url) {
+    var s = document.createElement('script');
+    s.src = url;
+    document.head.appendChild(s);
+  }
+  loadLib('https://cloudflare.com');
+  loadLib('https://cloudflare.com');
+})();
+
 const SECTIONS = [
   "Ladies' Dresses",
   "Ladies' Tops (Nylon tops, crop tops, tank tops)",
@@ -15,7 +25,7 @@ const SECTIONS = [
   "Men's Trousers, Jeans and Shorts"
 ];
 
-const CLOTHS = ['-- Select Clothing Section --', ...SECTIONS];
+const CLOTHS = ['-- Select Clothing Section --'].concat(SECTIONS);
 const COLORS = ['-- Colour --', 'Black', 'White', 'Blue', 'Navy Blue', 'Red', 'Green', 'Orange', 'Yellow', 'Grey', 'Brown', 'Beige', 'Pink', 'Purple', 'Multi-Color'];
 
 function el(tag, attrs, children) {
@@ -29,7 +39,7 @@ function el(tag, attrs, children) {
     }
   }
   if (children) {
-    children.forEach(c => {
+    children.forEach(function(c) {
       if (typeof c === 'string') node.appendChild(document.createTextNode(c));
       else if (c) node.appendChild(c);
     });
@@ -43,8 +53,8 @@ function mkField(lbl, inp) {
 
 function mkSel(arr, cls, id) {
   const s = el('select', { className: cls || '', id: id || '', onchange: calc });
-  arr.forEach(v => {
-    s.appendChild(el('option', { value: v.startsWith('--') ? '' : v, textContent: v }));
+  arr.forEach(function(v) {
+    s.appendChild(el('option', { value: v.indexOf('--') === 0 ? '' : v, textContent: v }));
   });
   return s;
 }
@@ -72,8 +82,8 @@ function buildApp() {
   ]);
 
   const secList = el('ol', { className: 'sec-list', id: 'secList' });
-  SECTIONS.forEach((sec, i) => {
-    const li = el('li', { className: 'sec-item', onclick: () => pickSec(sec) }, [
+  SECTIONS.forEach(function(sec, i) {
+    const li = el('li', { className: 'sec-item', onclick: function() { pickSec(sec); } }, [
       el('span', { className: 'sec-num', textContent: (i + 1) + '.' }),
       sec
     ]);
@@ -195,7 +205,7 @@ function buildApp() {
       el('div', { className: 'exp' }, [
         el('button', { className: 'btn', style: 'background:#EF7D00;color:#fff', textContent: 'Save Photo', onclick: saveImg }),
         el('button', { className: 'btn', style: 'background:#DE2010;color:#fff', textContent: 'Save PDF', onclick: savePdf }),
-        el('button', { className: 'btn', style: 'background:#111;color:#fff', textContent: 'Print', onclick: () => window.print() })
+        el('button', { className: 'btn', style: 'background:#111;color:#fff', textContent: 'Print', onclick: function() { window.print(); } })
       ])
     ])
   ]);
@@ -206,12 +216,12 @@ function buildApp() {
 
 function pickSec(sec) {
   const rows = document.querySelectorAll('#tbody tr');
-  for (let r of rows) {
-    const sel = r.querySelector('.ct');
+  for (let i = 0; i < rows.length; i++) {
+    const sel = rows[i].querySelector('.ct');
     if (!sel.value) {
       sel.value = sec;
-      r.querySelector('.cq').value = 1;
-      r.querySelector('.cp').focus();
+      rows[i].querySelector('.cq').value = 1;
+      rows[i].querySelector('.cp').focus();
       calc();
       return;
     }
@@ -221,16 +231,3 @@ function pickSec(sec) {
   last.querySelector('.ct').value = sec;
   last.querySelector('.cq').value = 1;
   last.querySelector('.cp').focus();
-  calc();
-}
-
-function toggleFS() {
-  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
-  else document.exitFullscreen();
-}
-
-function newNo() {
-  document.getElementById('rNo').textContent = 'GTG-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-' + Math.floor(1000 + Math.random() * 9000);
-}
-
-function fmt(n) {
